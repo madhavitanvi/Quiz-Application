@@ -48,9 +48,6 @@ QuizMaster is an interactive web-based quiz application designed to test users' 
 - Developed timer functionality.
 - Improved frontend development skills.
 
-## 👩‍💻 Developer
-
-Developed as part of an internship web development task.
 
 ---
 
