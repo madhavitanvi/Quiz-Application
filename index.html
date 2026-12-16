@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster | Interactive Quiz</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span>🧠</span>
+                <h2>QuizMaster</h2>
+            </div>
+
+            <button id="themeToggle" class="theme-btn">🌙</button>
+        </header>
+
+        <!-- Welcome Screen -->
+        <section id="welcomeScreen" class="screen welcome-screen">
+
+            <div class="welcome-icon">🎯</div>
+
+            <p class="tagline">TEST YOUR KNOWLEDGE</p>
+
+            <h1>Challenge Your Mind!</h1>
+
+            <p class="welcome-text">
+                Explore your knowledge, answer questions,
+                and discover how much you know.
+            </p>
+
+            <div class="quiz-info">
+                <div>
+                    <span>📝</span>
+                    <h3>10</h3>
+                    <p>Questions</p>
+                </div>
+
+                <div>
+                    <span>⏱️</span>
+                    <h3>120 sec</h3>
+                    <p>Time Limit</p>
+                </div>
+
+                <div>
+                    <span>🏆</span>
+                    <h3>100</h3>
+                    <p>Total Points</p>
+                </div>
+            </div>
+
+            <div class="name-input">
+                <input
+                    type="text"
+                    id="userName"
+                    placeholder="Enter your name"
+                    maxlength="25"
+                >
+            </div>
+
+            <button id="startBtn" class="primary-btn">
+                Start Quiz →
+            </button>
+
+            <p class="welcome-footer">
+                Believe in yourself. You've got this! ✨
+            </p>
+
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quizScreen" class="screen quiz-screen hidden">
+
+            <div class="quiz-top">
+                <div>
+                    <p class="small-label">QUIZ IN PROGRESS</p>
+                    <h2 id="greeting">Good luck!</h2>
+                </div>
+
+                <div class="timer-box">
+                    <span>⏱️</span>
+                    <div>
+                        <p>Time Left</p>
+                        <h3 id="timer">02:00</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-info">
+                <span id="questionNumber">Question 1 of 10</span>
+                <span id="progressPercent">10%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <!-- Question -->
+            <div class="question-card">
+
+                <div class="question-category">
+                    GENERAL KNOWLEDGE
+                </div>
+
+                <h2 id="questionText">
+                    Question will appear here
+                </h2>
+
+                <div id="optionsContainer" class="options-container">
+                </div>
+
+            </div>
+
+            <!-- Question Navigation -->
+            <div class="question-navigation">
+
+                <button id="previousBtn" class="secondary-btn">
+                    ← Previous
+                </button>
+
+                <button id="nextBtn" class="primary-btn">
+                    Next →
+                </button>
+
+                <button id="submitBtn" class="submit-btn hidden">
+                    Submit Quiz ✓
+                </button>
+
+            </div>
+
+            <div class="question-palette">
+                <p>Question Navigation</p>
+                <div id="questionPalette"></div>
+                <small>
+                    <span class="legend answered"></span> Answered
+                    <span class="legend unanswered"></span> Unanswered
+                    <span class="legend current"></span> Current
+                </small>
+            </div>
+
+        </section>
+
+        <!-- Result Screen -->
+        <section id="resultScreen" class="screen result-screen hidden">
+
+            <div class="result-icon" id="resultIcon">🏆</div>
+
+            <p class="tagline">QUIZ COMPLETED</p>
+
+            <h1 id="resultHeading">Congratulations!</h1>
+
+            <p id="resultMessage">
+                Great job completing the quiz!
+            </p>
+
+            <div class="score-circle">
+                <div>
+                    <h1 id="finalScore">0</h1>
+                    <p>OUT OF 100</p>
+                </div>
+            </div>
+
+            <h2 id="percentage">0%</h2>
+
+            <div class="result-stats">
+
+                <div class="stat-card correct-card">
+                    <span>✅</span>
+                    <h2 id="correctCount">0</h2>
+                    <p>Correct</p>
+                </div>
+
+                <div class="stat-card wrong-card">
+                    <span>❌</span>
+                    <h2 id="wrongCount">0</h2>
+                    <p>Incorrect</p>
+                </div>
+
+                <div class="stat-card unanswered-card">
+                    <span>⏭️</span>
+                    <h2 id="unansweredCount">0</h2>
+                    <p>Unanswered</p>
+                </div>
+
+            </div>
+
+            <div class="result-actions">
+                <button id="reviewBtn" class="secondary-btn">
+                    Review Answers
+                </button>
+
+                <button id="restartBtn" class="primary-btn">
+                    🔄 Play Again
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Review Screen -->
+        <section id="reviewScreen" class="screen hidden">
+
+            <h1>Answer Review</h1>
+
+            <p class="section-subtitle">
+                Check your answers and learn from your mistakes.
+            </p>
+
+            <div id="reviewContainer"></div>
+
+            <button id="homeBtn" class="primary-btn">
+                Back to Home
+            </button>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>QuizMaster © 2026 | Learn. Play. Improve.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
